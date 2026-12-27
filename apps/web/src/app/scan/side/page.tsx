@@ -13,6 +13,7 @@ import {
 } from "@freeharmony/engine";
 import { downscaleToDataURL } from "@/lib/scan";
 import { getScan, loadProfile, updateScan } from "@/lib/store";
+import BugButton from "@/components/BugButton";
 
 export default function SideScanPage() {
   return (
@@ -110,7 +111,8 @@ function SideScan() {
 
   if (!attachId) {
     return (
-      <main className="mx-auto w-full max-w-xl px-5 py-10 text-center flex flex-col gap-4">
+      <main className="mx-auto w-full max-w-xl px-5 pt-16 pb-10 text-center flex flex-col gap-4">
+        <BugButton floating />
         <p className="text-ink-2">A side profile attaches to a front scan — run one first.</p>
         <Link href="/scan" className="gold-gradient self-center rounded-full px-6 py-3 text-sm uppercase tracking-[0.15em] font-semibold">
           Front Scan
@@ -126,7 +128,7 @@ function SideScan() {
           ← Results
         </Link>
         <span className="label-caps">Side Profile</span>
-        <span className="w-12" />
+        <BugButton className="-my-1.5 flex w-12 justify-end" />
       </header>
 
       {stage.kind !== "place" ? (

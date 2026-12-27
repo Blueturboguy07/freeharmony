@@ -7,6 +7,7 @@ import type { AreaKey } from "@freeharmony/engine";
 import { AREA_LABELS } from "@freeharmony/engine";
 import { loadProfile, loadScans, type StoredScan } from "@/lib/store";
 import { ScoreRing } from "@/components/ScoreRing";
+import BugButton from "@/components/BugButton";
 
 const AREA_ORDER: AreaKey[] = ["symmetry", "jawline", "midface", "eyeArea"];
 
@@ -30,9 +31,12 @@ export default function Home() {
     <main className="mx-auto w-full max-w-xl px-5 py-6 flex flex-col gap-5">
       <header className="flex items-center justify-between">
         <h1 className="font-display text-2xl">FreeHarmony</h1>
-        <Link href="/settings" className="text-sm text-ink-2 hover:text-ink">
-          Settings
-        </Link>
+        <div className="flex items-center gap-3">
+          <BugButton className="-my-1.5 flex" />
+          <Link href="/settings" className="text-sm text-ink-2 hover:text-ink">
+            Settings
+          </Link>
+        </div>
       </header>
 
       {/* Hero scan card */}
@@ -43,7 +47,8 @@ export default function Home() {
         </h2>
         <p className="text-sm text-ink-2 max-w-[36ch]">
           Real landmark geometry, fully in your browser. Every metric free —
-          no paywall, no fake scores, no photos leaving your device.
+          no paywall, no fake scores, no photos leaving your device unless you
+          attach one to a bug report.
         </p>
         <Link
           href="/scan"

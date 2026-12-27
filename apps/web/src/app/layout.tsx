@@ -15,7 +15,7 @@ const playfair = Playfair_Display({
 export const metadata: Metadata = {
   title: "FreeHarmony — free, open-source facial harmony analysis",
   description:
-    "Measure your facial proportions with real geometry, fully in your browser. Every metric free. No paywall, no fake scores, and your photos never leave your device.",
+    "Measure your facial proportions with real geometry, fully in your browser. Every metric free. No paywall, no fake scores, and your photos never leave your device unless you attach one to a bug report.",
 };
 
 export const viewport: Viewport = {

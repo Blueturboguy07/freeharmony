@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { loadProfile, saveProfile, type Profile } from "@/lib/store";
+import BugButton from "@/components/BugButton";
 
 const SLIDES = [
   {
@@ -23,7 +24,7 @@ const SLIDES = [
   {
     title: "Your face",
     italic: "stays yours.",
-    body: "Photos never leave this device. The only thing that ever can: AI calls to a provider you control — and those are off by default.",
+    body: "Photos never leave this device on their own. Two things can send one: AI calls to a provider you control (off by default), and a screenshot that you attach to a bug report.",
   },
 ];
 
@@ -228,6 +229,7 @@ export default function WelcomePage() {
     const s = SLIDES[slide]!;
     return (
       <main className="mx-auto flex min-h-dvh w-full max-w-xl flex-col justify-between px-6 py-10">
+        <BugButton floating />
         <p className="text-sm lowercase tracking-wide text-ink-2">freeharmony</p>
         <div className="flex flex-col gap-4">
           <h1 className="font-display text-4xl leading-tight">
@@ -277,6 +279,7 @@ export default function WelcomePage() {
         <span className="label-caps">
           Step {step + 1} of {STEPS.length}
         </span>
+        <BugButton className="absolute right-0 flex" />
       </header>
 
       <h1 className="font-display py-6 text-center text-3xl leading-snug">

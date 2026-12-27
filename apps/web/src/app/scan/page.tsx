@@ -8,6 +8,7 @@ import { runScan, type ScanOutcome } from "@/lib/scan";
 import { getLandmarker } from "@/lib/landmarker";
 import { loadProfile, newScanId, saveScan } from "@/lib/store";
 import { ScanSequence } from "@/components/ScanSequence";
+import BugButton from "@/components/BugButton";
 
 type Status =
   | { kind: "idle" }
@@ -185,7 +186,7 @@ export default function ScanPage() {
           ← Back
         </Link>
         <span className="label-caps">Face Scan</span>
-        <span className="w-12" />
+        <BugButton className="-my-1.5 flex w-12 justify-end" />
       </header>
 
       {modelStatus === "error" && (

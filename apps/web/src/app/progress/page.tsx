@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { deleteScan, loadScans, type StoredScan } from "@/lib/store";
 import { ScoreRing } from "@/components/ScoreRing";
+import BugButton from "@/components/BugButton";
 
 export default function ProgressPage() {
   const [scans, setScans] = useState<StoredScan[]>([]);
@@ -24,7 +25,7 @@ export default function ProgressPage() {
           ← Home
         </Link>
         <span className="label-caps">Your Progress</span>
-        <span className="w-12" />
+        <BugButton className="-my-1.5 flex w-12 justify-end" />
       </header>
 
       {scored.length >= 2 && (

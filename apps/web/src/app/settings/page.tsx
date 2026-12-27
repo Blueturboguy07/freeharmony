@@ -11,6 +11,7 @@ import {
   type Profile,
 } from "@/lib/store";
 import { AiSettings } from "@/components/AiSettings";
+import BugButton from "@/components/BugButton";
 
 export default function SettingsPage() {
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -35,7 +36,7 @@ export default function SettingsPage() {
           ← Home
         </Link>
         <span className="label-caps">Settings</span>
-        <span className="w-12" />
+        <BugButton className="-my-1.5 flex w-12 justify-end" />
       </header>
 
       <section className="card p-5 flex flex-col gap-3">
