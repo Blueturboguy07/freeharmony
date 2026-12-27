@@ -728,7 +728,7 @@ function ShareButton({ scan }: { scan: StoredScan }) {
     );
     ctx.fillStyle = "#8f8a82";
     ctx.font = "14px system-ui, sans-serif";
-    ctx.fillText("freeharmony — every metric free, photos never leave your device", 28, H - 40);
+    ctx.fillText("freeharmony — every metric free, scored on your device", 28, H - 40);
     const a = document.createElement("a");
     a.href = c.toDataURL("image/png");
     a.download = "freeharmony-score.png";

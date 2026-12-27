@@ -15,9 +15,11 @@ We think that's garbage. So:
 - **The score is math, and only math.** Deterministic geometry from MediaPipe face
   landmarks. Same photo in, same score out — auditable in `packages/engine`, which has no
   dependencies and 100% reproducible tests.
-- **Your face never leaves your device** unless you attach a screenshot of it to a bug report. Landmarking and scoring are fully client-side.
-  The only thing that can ever leave your browser: an AI second-opinion call to a provider
-  *you* configure (your local Ollama, or your own Claude key). Off by default.
+- **Your face stays yours.** Landmarking and scoring are fully client-side.
+  Only two things can leave your browser: an AI second-opinion call to a provider *you*
+  configure (your local Ollama, or your own Claude key; off by default), and a bug report that
+  you send. The report holds what you write and pick, your email if you type it, and the
+  technical lines that the page shows under "Also sent". A screenshot shows what is on it.
 - **No dark patterns.** One honest score, shown once. If your photo is too blurry or
   turned too far, we tell you to retake it instead of guessing.
 
