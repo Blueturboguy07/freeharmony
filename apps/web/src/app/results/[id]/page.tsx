@@ -27,6 +27,7 @@ import { getScan, loadProfile, loadScans, saveScan, type StoredScan } from "@/li
 import { generatePlan } from "@freeharmony/advice";
 import { personalContext } from "@/lib/store";
 import { AiCheckCard } from "@/components/AiCheckCard";
+import BugButton from "@/components/BugButton";
 
 const TIER_LABEL: Record<Tier, string> = {
   excellent: "Excellent",
@@ -487,12 +488,19 @@ function Shell({
 }) {
   return (
     <main className="fh-enter mx-auto w-full max-w-xl px-5 py-6 flex flex-col gap-5">
-      <header className="flex items-center justify-between">
-        <Link href="/" className="text-sm text-ink-2 hover:text-ink">
+      <header className="flex items-center justify-between gap-3">
+        <Link href="/" className="whitespace-nowrap text-sm text-ink-2 hover:text-ink">
           ← Home
         </Link>
         <span className="label-caps">{title}</span>
-        {shareScan ? <ShareButton scan={shareScan} /> : <span className="w-12" />}
+        {shareScan ? (
+          <div className="flex shrink-0 items-center gap-2 whitespace-nowrap">
+            <BugButton className="-my-1.5 flex" />
+            <ShareButton scan={shareScan} />
+          </div>
+        ) : (
+          <BugButton className="-my-1.5 flex w-12 justify-end" />
+        )}
       </header>
       {children}
     </main>

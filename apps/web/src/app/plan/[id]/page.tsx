@@ -4,6 +4,7 @@ import { use, useEffect, useState } from "react";
 import Link from "next/link";
 import { generatePlan, type Plan } from "@freeharmony/advice";
 import { getScan, loadProfile, personalContext, type StoredScan } from "@/lib/store";
+import BugButton from "@/components/BugButton";
 
 const CATEGORY_ICON: Record<string, string> = {
   photography: "📷",
@@ -31,11 +32,17 @@ export default function PlanPage({ params }: { params: Promise<{ id: string }> }
   }, [id]);
 
   if (scan === undefined) {
-    return <main className="p-10 text-center label-caps animate-pulse">Loading…</main>;
+    return (
+      <main className="p-10 text-center label-caps animate-pulse">
+        <BugButton floating />
+        Loading…
+      </main>
+    );
   }
   if (!scan || !plan) {
     return (
-      <main className="mx-auto w-full max-w-xl px-5 py-10 text-center flex flex-col gap-4">
+      <main className="mx-auto w-full max-w-xl px-5 pt-16 pb-10 text-center flex flex-col gap-4">
+        <BugButton floating />
         <p>No plan available — run a scan first.</p>
         <Link href="/scan" className="gold-gradient self-center rounded-full px-6 py-3 text-sm uppercase tracking-[0.15em] font-semibold">
           New Scan
@@ -51,7 +58,7 @@ export default function PlanPage({ params }: { params: Promise<{ id: string }> }
           ← Results
         </Link>
         <span className="label-caps">Improvement Plan</span>
-        <span className="w-12" />
+        <BugButton className="-my-1.5 flex w-12 justify-end" />
       </header>
 
       <p className="text-sm text-ink-2">
